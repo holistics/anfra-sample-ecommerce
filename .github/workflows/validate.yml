@@ -29,11 +29,15 @@ jobs:
       matrix:
         anfra: [oldest, latest]
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # ratchet:actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: Install anfra
+        env:
+          ANFRA_CHANNEL: ${{ matrix.anfra }}
         run: |
-          if [ "${{ matrix.anfra }}" = oldest ]; then export ANFRA_VERSION="$ANFRA_OLDEST"; fi
+          if [ "$ANFRA_CHANNEL" = oldest ]; then export ANFRA_VERSION="$ANFRA_OLDEST"; fi
           curl -fsSL https://anfra.ai/install.sh | ANFRA_NO_MODIFY_PATH=1 bash
           echo "$HOME/.anfra/bin" >> "$GITHUB_PATH"
 
